@@ -1,13 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.6.11806.211 stable
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35913.81 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebShop.DTO", "WebShop.DTO\WebShop.DTO.csproj", "{BD005674-E479-451D-94AC-539EEE1A5B15}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebShop.Logic", "WebShop.Logic\WebShop.Logic.csproj", "{442B707F-EB67-4D40-868D-9E35773EC495}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebShop.WriteOut", "WebShop.Console\WebShop.WriteOut.csproj", "{378FD3F6-2107-49AC-B61F-E2E3414389E7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebShop.Console", "WebShop.Console\WebShop.Console.csproj", "{378FD3F6-2107-49AC-B61F-E2E3414389E7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebShop.WinForms", "WebShop.WinForms\WebShop.WinForms.csproj", "{D9D23F77-C6FA-493D-A7C0-F026578FE896}"
 EndProject

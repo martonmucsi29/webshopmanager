@@ -10,9 +10,9 @@ namespace WebShop.Logic
 {
     public class DatabaseService
     {
+        public static string connectionstring = @"Server=localhost;Port=3307;Database=wsmanager;UserID=root;pwd=;";
         public static void DBConnection(List<Category> categories, List<Product> products, List<Customer> customers, List<Order> orders, List<OrderItem> orderItems)
         {
-            string connectionstring = @"Server=localhost;Port=3306;Database=wsmanager;UserID=root;pwd=;";
             using(MySqlConnection conn = new MySqlConnection(connectionstring))
             {
                 conn.Open();
@@ -79,6 +79,112 @@ namespace WebShop.Logic
                 }
 
                 conn.Close();
+            }
+        }
+        public static void ExpensiveAndCheapest()
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionstring))
+            {
+                connection.Open();
+
+                string queryex = $"SELECT productname, ROUND(listprice, 0) FROM products ORDER BY listprice DESC LIMIT 1";
+                string querych = $"SELECT productname, ROUND(listprice, 0) FROM products ORDER BY listprice ASC LIMIT 1";
+                string avg = $"SELECT ROUND(avg(listprice), 0) FROM products";
+
+                using (MySqlCommand command = new MySqlCommand(queryex, connection))
+                {
+                    using (MySqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string name = reader.GetString(0);
+                            decimal price = reader.GetDecimal(1);
+
+                            Console.WriteLine($"A legdrágább termék: {name}, ára: {price} Ft");
+                        }
+                    }
+                    command.ExecuteNonQuery();
+                }
+                using (MySqlCommand command = new MySqlCommand(querych, connection))
+                {
+                    using (MySqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string name = reader.GetString(0);
+                            decimal price = reader.GetDecimal(1);
+                            Console.WriteLine($"A legolcsóbb termék: {name}, ára: {price} Ft");
+                        }
+                    }
+                    command.ExecuteNonQuery();
+                }
+                using (MySqlCommand command = new MySqlCommand(avg, connection))
+                {
+                    using (MySqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            decimal avgprice = reader.GetDecimal(0);
+                            Console.WriteLine($"Átlag ár: {avgprice} Ft");
+                        }
+                    }
+                    command.ExecuteNonQuery();
+                }
+                connection.Close();
+            }
+        }
+        public static void BiggestAndSmallest()
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionstring))
+            {
+                connection.Open();
+
+                string querybig = $"SELECT o.ordernumber, c.customername, o.orderdate, SUM(oi.unitprice) FROM orderitems oi JOIN orders o ON o.orderid = oi.orderid JOIN customers c ON c.customerid = o.customerid GROUP BY o.ordernumber ORDER BY SUM(oi.unitprice) DESC LIMIT 1";
+                string querysmall = $"SELECT o.ordernumber, c.customername, o.orderdate, SUM(oi.unitprice) FROM orderitems oi JOIN orders o ON o.orderid = oi.orderid JOIN customers c ON c.customerid = o.customerid GROUP BY o.ordernumber ORDER BY SUM(oi.unitprice) ASC LIMIT 1";
+                string avg = $"SELECT AVG(vegosszeg) FROM ( SELECT SUM(oi.unitprice * oi.quantity) AS vegosszeg FROM orderitems oi GROUP BY oi.orderid ) AS rendelesek;";
+                connection.Open();
+
+                    using (MySqlCommand command = new MySqlCommand(querybig, connection))
+                    {
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                string name = reader.GetString(0);
+                                decimal price = reader.GetDecimal(1);
+
+                                Console.WriteLine($"A legdrágább termék: {name}, ára: {price} Ft");
+                            }
+                        }
+                        command.ExecuteNonQuery();
+                    }
+                    using (MySqlCommand command = new MySqlCommand(querysmall, connection))
+                    {
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                string name = reader.GetString(0);
+                                decimal price = reader.GetDecimal(1);
+                                Console.WriteLine($"A legolcsóbb termék: {name}, ára: {price} Ft");
+                            }
+                        }
+                        command.ExecuteNonQuery();
+                    }
+                    using (MySqlCommand command = new MySqlCommand(avg, connection))
+                    {
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                decimal avgprice = reader.GetDecimal(0);
+                                Console.WriteLine($"Átlag ár: {avgprice} Ft");
+                            }
+                        }
+                        command.ExecuteNonQuery();
+                    }
+                    connection.Close();
+                }
             }
         }
     }

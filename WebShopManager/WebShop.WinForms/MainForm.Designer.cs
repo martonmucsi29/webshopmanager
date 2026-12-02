@@ -73,6 +73,7 @@
             this.button2.TabIndex = 3;
             this.button2.Text = "Products";
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.Products_Show);
             // 
             // button3
             // 
@@ -85,6 +86,7 @@
             this.button3.TabIndex = 4;
             this.button3.Text = "Customers";
             this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.Customers_Show);
             // 
             // button4
             // 
@@ -97,6 +99,7 @@
             this.button4.TabIndex = 5;
             this.button4.Text = "Orders";
             this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.Orders_Show);
             // 
             // button5
             // 
@@ -109,6 +112,7 @@
             this.button5.TabIndex = 6;
             this.button5.Text = "Items";
             this.button5.UseVisualStyleBackColor = true;
+            this.button5.Click += new System.EventHandler(this.Orderitems_Show);
             // 
             // textBox1
             // 
@@ -118,6 +122,7 @@
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(620, 17);
             this.textBox1.TabIndex = 7;
+            this.textBox1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBox1_KeyDown);
             // 
             // label2
             // 
@@ -147,6 +152,7 @@
             this.button6.TabIndex = 9;
             this.button6.Text = "Kilépés";
             this.button6.UseVisualStyleBackColor = true;
+            this.button6.Click += new System.EventHandler(this.Close_Window);
             // 
             // MainForm
             // 
