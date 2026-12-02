@@ -57,7 +57,8 @@ namespace WebShop.Console
                 }
                 if(almuvelet == 2)
                 {
-
+                    System.Console.WriteLine("=========================================\r\n RENDELESI STATISZTIKA\r\n=========================================");
+                    DatabaseService.BiggestAndSmallest();
                 }
                 if (almuvelet == 3)
                 {

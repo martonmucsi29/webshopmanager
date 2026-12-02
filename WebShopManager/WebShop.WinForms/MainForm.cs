@@ -15,7 +15,7 @@ namespace WebShop.WinForms
 {
     public partial class MainForm : Form
     {
-        public static string connectionstring = @"Server=localhost;Port=3307;Database=wsmanager;UserID=root;pwd=;";
+        string connectionstring = @"Server=localhost;Port=3306;Database=wsmanager;UserID=root;pwd=;";
         List<Category> Categories = new List<Category>();
         List<Product> Products = new List<Product>();
         List<Customer> Customers = new List<Customer>();

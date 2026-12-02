@@ -10,7 +10,7 @@ namespace WebShop.Logic
 {
     public class DatabaseService
     {
-        public static string connectionstring = @"Server=localhost;Port=3307;Database=wsmanager;UserID=root;pwd=;";
+        public static string connectionstring = @"Server=localhost;Port=3306;Database=wsmanager;UserID=root;pwd=;";
         public static void DBConnection(List<Category> categories, List<Product> products, List<Customer> customers, List<Order> orders, List<OrderItem> orderItems)
         {
             using(MySqlConnection conn = new MySqlConnection(connectionstring))
@@ -139,10 +139,9 @@ namespace WebShop.Logic
             {
                 connection.Open();
 
-                string querybig = $"SELECT o.ordernumber, c.customername, o.orderdate, SUM(oi.unitprice) FROM orderitems oi JOIN orders o ON o.orderid = oi.orderid JOIN customers c ON c.customerid = o.customerid GROUP BY o.ordernumber ORDER BY SUM(oi.unitprice) DESC LIMIT 1";
-                string querysmall = $"SELECT o.ordernumber, c.customername, o.orderdate, SUM(oi.unitprice) FROM orderitems oi JOIN orders o ON o.orderid = oi.orderid JOIN customers c ON c.customerid = o.customerid GROUP BY o.ordernumber ORDER BY SUM(oi.unitprice) ASC LIMIT 1";
-                string avg = $"SELECT AVG(vegosszeg) FROM ( SELECT SUM(oi.unitprice * oi.quantity) AS vegosszeg FROM orderitems oi GROUP BY oi.orderid ) AS rendelesek;";
-                connection.Open();
+                string querybig = $"SELECT o.ordernumber, c.customername, o.orderdate, SUM(oi.unitprice * oi.quantity) FROM orderitems oi JOIN orders o ON o.orderid = oi.orderid JOIN customers c ON c.customerid = o.customerid GROUP BY oi.orderid ORDER BY SUM(oi.unitprice * oi.quantity) DESC LIMIT 1";
+                string querysmall = $"SELECT o.ordernumber, c.customername, o.orderdate, SUM(oi.unitprice * oi.quantity) FROM orderitems oi JOIN orders o ON o.orderid = oi.orderid JOIN customers c ON c.customerid = o.customerid GROUP BY oi.orderid ORDER BY SUM(oi.unitprice * oi.quantity) ASC LIMIT 1";
+                string avg = $"SELECT ROUND(AVG(vegosszeg),0) FROM ( SELECT SUM(oi.unitprice * oi.quantity) AS vegosszeg FROM orderitems oi GROUP BY oi.orderid ) AS rendelesek";
 
                     using (MySqlCommand command = new MySqlCommand(querybig, connection))
                     {
@@ -150,10 +149,12 @@ namespace WebShop.Logic
                         {
                             while (reader.Read())
                             {
-                                string name = reader.GetString(0);
-                                decimal price = reader.GetDecimal(1);
+                                string onumber = reader.GetString(0);
+                                string cname = reader.GetString(1);
+                                DateTime odate = reader.GetDateTime(2);
+                                int price = reader.GetInt32(3);
 
-                                Console.WriteLine($"A legdrágább termék: {name}, ára: {price} Ft");
+                                Console.WriteLine($"LEGNAGYOBB RENDELES\r\n-----------------------------------------\nRendelésazonosító: {onumber}\nVásárló: {cname}\nDátum: {odate}\nVégösszeg: {price} Ft");
                             }
                         }
                         command.ExecuteNonQuery();
@@ -164,10 +165,13 @@ namespace WebShop.Logic
                         {
                             while (reader.Read())
                             {
-                                string name = reader.GetString(0);
-                                decimal price = reader.GetDecimal(1);
-                                Console.WriteLine($"A legolcsóbb termék: {name}, ára: {price} Ft");
-                            }
+                            string onumber = reader.GetString(0);
+                            string cname = reader.GetString(1);
+                            DateTime odate = reader.GetDateTime(2);
+                            int price = reader.GetInt32(3);
+
+                            Console.WriteLine($"LEGKISEBB RENDELES\r\n-----------------------------------------\nRendelésazonosító: {onumber}\naVásárló: {cname}\nDátum: {odate}\nVégösszeg: {price} Ft");
+                        }
                         }
                         command.ExecuteNonQuery();
                     }
@@ -178,7 +182,7 @@ namespace WebShop.Logic
                             while (reader.Read())
                             {
                                 decimal avgprice = reader.GetDecimal(0);
-                                Console.WriteLine($"Átlag ár: {avgprice} Ft");
+                                Console.WriteLine($"-----------------------------------------\r\nAtlagos rendelesi ertek: {avgprice} Ft\r\n-----------------------------------------");
                             }
                         }
                         command.ExecuteNonQuery();
@@ -188,4 +192,3 @@ namespace WebShop.Logic
             }
         }
     }
-}
